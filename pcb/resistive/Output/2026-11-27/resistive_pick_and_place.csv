@@ -1,0 +1,37 @@
+Altium Designer Pick and Place Locations
+E:\dev\hid_kbd\pcb\resistive\Output\2026-11-27\resistive_pick_and_place.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       27 11 26
+Time:       10:01
+Revision:   63796888c6f7f1968ef9a757a311007f471d432f
+Variant:    No variations
+Units used: mm
+
+"Designator","Center-X(mm)","Center-Y(mm)","Layer","Rotation"
+"D1","1.1953","12.1762","TopLayer","90"
+"ROTARY_ENCODER","8.1500","7.0000","BottomLayer","90"
+"F1","15.5927","11.6984","TopLayer","0"
+"D3","14.6654","1.0936","TopLayer","180"
+"D2","11.8011","10.8615","TopLayer","90"
+"U2","4.6094","8.9648","TopLayer","0"
+"U1","5.6358","4.4269","TopLayer","270"
+"R10","11.3554","5.5168","TopLayer","0"
+"R9","14.5338","2.4378","TopLayer","180"
+"R8","2.0725","4.0174","TopLayer","270"
+"R7","2.0725","6.0348","TopLayer","270"
+"R6","15.1088","7.3563","TopLayer","270"
+"R5","12.5238","1.0936","TopLayer","0"
+"R4","11.3099","3.3187","TopLayer","0"
+"R3","11.2284","4.4648","TopLayer","180"
+"R2","12.5238","2.1956","TopLayer","180"
+"R1","2.4887","12.4502","TopLayer","90"
+"Q1","13.4578","4.5170","TopLayer","0"
+"D6","11.5980","7.2622","TopLayer","180"
+"D5","13.8844","8.7611","TopLayer","90"
+"C7","8.9874","7.7956","TopLayer","270"
+"C6","9.3940","4.5221","TopLayer","90"
+"C2","7.5259","7.7956","TopLayer","270"
+"C1","8.2296","10.0655","TopLayer","180"

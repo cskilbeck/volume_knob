@@ -1,0 +1,20 @@
+%TF.GenerationSoftware,Altium Limited,Altium Designer,25.4.2 (15)*%
+G04 Layer_Color=0*
+%FSLAX45Y45*%
+%MOMM*%
+%TF.SameCoordinates,151CDB9E-3960-486D-9FD4-853FF3C94CEC*%
+%TF.FilePolarity,Positive*%
+%TF.FileFunction,Profile,NP*%
+%TF.Part,Single*%
+G01*
+G75*
+%TA.AperFunction,Profile*%
+%ADD60C,0.02540*%
+D60*
+X0Y0D02*
+Y1400000D01*
+X1800000Y1400000D01*
+Y0D01*
+X0Y-0D01*
+%TF.MD5,0c99514bfdc72cc4b9850dff25ed5ff7*%
+M02*

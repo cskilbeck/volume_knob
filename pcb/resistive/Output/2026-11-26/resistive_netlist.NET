@@ -1,0 +1,151 @@
+Wire List
+
+<<< Component List >>>
+1u                              C1             MLCC_0603
+100n                            C2             MLCC_0603
+1u                              C6             MLCC_0603
+10u                             C7             MLCC_0603
+Red                             D1             LED0603
+SMF18A                          D2             SOD-123FL
+PESD24VS1UB                     D3             SOD-523
+1N4148WS                        D5             SOD-323
+1N4148WS                        D6             SOD-323
+100mA                           F1             F1206
+CON_X3                          J2             CON_X3
+PAD                             P1             PAD
+PAD                             P2             PAD
+PAD                             P3             PAD
+PAD                             P4             PAD
+2N7002DW                        Q1             SOT-363
+1k                              R1             R0402
+22r                             R2             R0402
+22r                             R3             R0402
+47k                             R4             R0402
+47k                             R5             R0402
+220r                            R6             R0402
+220r                            R7             R0402
+220r                            R8             R0402
+1k                              R9             R0402
+1k5                             R10            R0402
+ROTARY_ENCODER                  ROTARY_EN      ENCODER
+CH554E                          U1             MSOP10
+78L05_SOT89                     U2             SOT-89-3
+
+<<< Wire List >>>
+
+  NODE  REFERENCE  PIN #   PIN NAME       PIN TYPE    PART VALUE
+
+[00001] 3v3
+        C6         2       B              PASSIVE     1u
+        U1         10      V33            POWER       CH554E
+
+[00002] 5V
+        C2         2       B              PASSIVE     100n
+        C7         2       B              PASSIVE     10u
+        D6         A       A              PASSIVE     1N4148WS
+        P1         1       PAD            POWER       PAD
+        R1         1       A              PASSIVE     1k
+        U1         9       VCC            POWER       CH554E
+        U2         1       OUT            POWER       78L05_SOT89
+
+[00003] 12V
+        F1         2       2              POWER       100mA
+        J2         1       VCC            POWER       CON_X3
+
+[00004] 12V_F
+        D5         A       A              PASSIVE     1N4148WS
+        F1         1       1              POWER       100mA
+
+[00005] 12V_S
+        C1         2       B              PASSIVE     1u
+        D2         K       K              PASSIVE     SMF18A
+        D5         K       K              PASSIVE     1N4148WS
+        D6         K       K              PASSIVE     1N4148WS
+        U2         3       IN             POWER       78L05_SOT89
+
+[00006] BTN
+        R6         2       B              PASSIVE     220r
+        U1         2       P1.5/MOSI/PWM1/I/O         CH554E
+
+[00007] DA
+        Q1         6       D              PASSIVE     2N7002DW
+        R10        2       B              PASSIVE     1k5
+
+[00008] DB
+        Q1         3       D              PASSIVE     2N7002DW
+        R9         2       B              PASSIVE     1k
+
+[00009] GA
+        Q1         2       G              PASSIVE     2N7002DW
+        R2         1       A              PASSIVE     22r
+        R5         2       B              PASSIVE     47k
+
+[00010] GB
+        Q1         5       G              PASSIVE     2N7002DW
+        R3         1       A              PASSIVE     22r
+        R4         2       B              PASSIVE     47k
+
+[00011] GND
+        C1         1       A              PASSIVE     1u
+        C2         1       A              PASSIVE     100n
+        C6         1       A              PASSIVE     1u
+        C7         1       A              PASSIVE     10u
+        D2         A       A              PASSIVE     SMF18A
+        D3         A       A              PASSIVE     PESD24VS1UB
+        J2         3       GND            POWER       CON_X3
+        P4         1       PAD            POWER       PAD
+        Q1         1       S              PASSIVE     2N7002DW
+        Q1         4       S              PASSIVE     2N7002DW
+        R4         1       A              PASSIVE     47k
+        R5         1       A              PASSIVE     47k
+        ROTARY_EN  2       COM            PASSIVE     ROTARY_ENCODER
+        ROTARY_EN  4       SWA            PASSIVE     ROTARY_ENCODER
+        ROTARY_EN  M       GND            PASSIVE     ROTARY_ENCODER
+        U1         5       RST/T2EX_/CAP2_I/O         CH554E
+        U1         8       GND            POWER       CH554E
+        U2         2       GND            POWER       78L05_SOT89
+
+[00012] LED
+        D1         1       CATHODE        PASSIVE     Red
+        U1         1       P1.4/T2_/CAP1_/I/O         CH554E
+
+[00013] LED_A
+        D1         2       ANODE          PASSIVE     Red
+        R1         2       B              PASSIVE     1k
+
+[00014] P36
+        P3         1       PAD            POWER       PAD
+        R2         2       B              PASSIVE     22r
+        U1         6       P3.6/UDP       PASSIVE     CH554E
+
+[00015] P37
+        P2         1       PAD            POWER       PAD
+        R3         2       B              PASSIVE     22r
+        U1         7       P3.7/UDM       PASSIVE     CH554E
+
+[00016] RA_IN
+        R8         2       B              PASSIVE     220r
+        U1         4       P1.7/SCK/TXD1/TI/O         CH554E
+
+[00017] RB_IN
+        R7         2       B              PASSIVE     220r
+        U1         3       P1.6/MISO/RXD1/I/O         CH554E
+
+[00018] RTA
+        R8         1       A              PASSIVE     220r
+        ROTARY_EN  1       CHA            PASSIVE     ROTARY_ENCODER
+
+[00019] RTB
+        R7         1       A              PASSIVE     220r
+        ROTARY_EN  3       CHB            PASSIVE     ROTARY_ENCODER
+
+[00020] SWB
+        R6         1       A              PASSIVE     220r
+        ROTARY_EN  5       SWB            PASSIVE     ROTARY_ENCODER
+
+[00021] SWC
+        D3         K       K              PASSIVE     PESD24VS1UB
+        J2         2       S              POWER       CON_X3
+        R9         1       A              PASSIVE     1k
+        R10        1       A              PASSIVE     1k5
+
