@@ -10,15 +10,15 @@
 #endif
 
 #ifndef BOOTLOADER_HOLD_MS
-#define BOOTLOADER_HOLD_MS 10000
+#define BOOTLOADER_HOLD_MS 1000
 #endif
 
 #ifndef SWC_MARK_MS
-#define SWC_MARK_MS 200
+#define SWC_MARK_MS 50
 #endif
 
 #ifndef SWC_SPACE_MS
-#define SWC_SPACE_MS 100
+#define SWC_SPACE_MS 50
 #endif
 
 #ifndef SWC_PRESS_MIN_MS
@@ -31,6 +31,10 @@
 
 #ifndef SWC_QUEUE_MAX
 #define SWC_QUEUE_MAX 8
+#endif
+
+#ifndef SWC_DEBOUNCE_MS
+#define SWC_DEBOUNCE_MS 10
 #endif
 
 // how long the button must be continuously released to end the power-up hold
@@ -62,4 +66,8 @@
 
 #if SWC_QUEUE_MAX < 1 || SWC_QUEUE_MAX > 100
 #error SWC_QUEUE_MAX out of range (1..100)
+#endif
+
+#if SWC_DEBOUNCE_MS < 2 || SWC_DEBOUNCE_MS > 100
+#error SWC_DEBOUNCE_MS out of range (2..100)
 #endif

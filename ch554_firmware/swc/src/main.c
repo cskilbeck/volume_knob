@@ -7,6 +7,9 @@
 // Runs before RAM init, as early as possible after reset.
 // Out of reset P3.6/P3.7 are quasi-bidirectional with weak pull-ups, which
 // would switch the ladder MOSFETs on - drive them low (push-pull) right away.
+// P3.6/P3.7 are also still assigned to the USB transceiver (PIN_FUNC
+// bUSB_IO_EN) when we get here, and while they are, writes to P3 never reach
+// the pins - so turn USB off and hand the pins to the GPIO port.
 // Returning 0 lets the normal RAM initialisation proceed.
 
 unsigned char __sdcc_external_startup(void)
@@ -14,6 +17,9 @@ unsigned char __sdcc_external_startup(void)
     P3 &= (uint8)~SWC_MASK;
     P3_MOD_OC &= (uint8)~SWC_MASK;
     P3_DIR_PU |= SWC_MASK;
+    USB_CTRL = 0;
+    UDEV_CTRL = 0;                       // port off, internal UDP/UDM pull-downs on
+    PIN_FUNC &= (uint8)~bUSB_IO_EN;      // P3.6/P3.7 = GPIO
     return 0;
 }
 
@@ -42,7 +48,7 @@ static void check_bootloader_hold()
             LED_BIT = (elapsed & 0x100) ? LED_ON : LED_OFF;
 
             if(elapsed >= BOOTLOADER_HOLD_MS) {
-                swc_off();
+                swc_release_pins();    // hand P3.6/P3.7 back for USB
                 goto_bootloader();
             }
         }
@@ -71,29 +77,31 @@ void main()
     // and the reset releases the ladder MOSFETs
     watchdog_mode_select(1);
 
+    // The button only changes state once the pin has read the new level on
+    // every tick for SWC_DEBOUNCE_MS. A contact bounce on release that got
+    // through would queue a second PRESS.
     bool button_state = false;
-    uint8 button_debounce_ticks = 0;
+    uint8 button_stable_ticks = 0;
 
     while(1) {
-
-        bool new_state = !BTN_BIT;
-
-        if(new_state != button_state && button_debounce_ticks > 1) {
-            button_debounce_ticks = 0;
-            button_state = new_state;
-            if(new_state) {
-                swc_on_press();
-            } else {
-                swc_on_release();
-            }
-        }
 
         if(TF2) {    // 1ms tick
             TF2 = 0;
             watchdog_feed(0);
-            if(button_debounce_ticks <= 2) {
-                button_debounce_ticks += 1;
+
+            bool raw = !BTN_BIT;
+            if(raw == button_state) {
+                button_stable_ticks = 0;
+            } else if(++button_stable_ticks >= SWC_DEBOUNCE_MS) {
+                button_stable_ticks = 0;
+                button_state = raw;
+                if(raw) {
+                    swc_on_press();
+                } else {
+                    swc_on_release();
+                }
             }
+
             swc_on_tick();
             led_on_tick();
         }

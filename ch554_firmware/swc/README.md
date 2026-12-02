@@ -7,11 +7,12 @@ SWI-CP2) and Android head-unit KEY1/KEY2 inputs.
 | Knob action | MOSFETs on | SWC wire sees |
 |---|---|---|
 | idle | none | open |
-| clockwise detent | A (P3.7) | 1k5 (R10) |
-| counter-clockwise detent | B (P3.6) | 1k (R9) |
+| clockwise detent | A (P3.6) | 1k5 (R10) |
+| counter-clockwise detent | B (P3.7) | 1k (R9) |
 | press | A + B | 600R |
 
-USB is not used at runtime: P3.6/P3.7 are the MOSFET gates. The J1 pads are
+Pins (CH554E): P1.4 LED (active low), P1.5 button, P1.6/P1.7 encoder B/A,
+P3.6/P3.7 MOSFET gates A/B. USB is not used at runtime. The J1 pads are
 only for flashing via the CH554 bootloader.
 
 ## Build
@@ -27,12 +28,13 @@ Runs at 6MHz. Tunables (milliseconds), override on the command line, e.g.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `BOOTLOADER_HOLD_MS` | 10000 | hold the button this long at power-up to enter the bootloader |
-| `SWC_MARK_MS` | 200 | output on-time per detent |
-| `SWC_SPACE_MS` | 100 | output off-time after each pulse/press |
+| `BOOTLOADER_HOLD_MS` | 1000 | hold the button this long at power-up to enter the bootloader |
+| `SWC_MARK_MS` | 50 | output on-time per detent |
+| `SWC_SPACE_MS` | 50 | output off-time after each pulse/press |
 | `SWC_PRESS_MIN_MS` | 150 | minimum press output, even for a quick tap |
 | `SWC_HOLD_MAX_MS` | 5000 | press output is released after this even if still held (0 = no limit) |
 | `SWC_QUEUE_MAX` | 8 | max detents queued; faster spinning is dropped |
+| `SWC_DEBOUNCE_MS` | 10 | button must read the same this long before a press/release counts |
 
 Out-of-range values stop the build (see `include/swc_config.h`).
 

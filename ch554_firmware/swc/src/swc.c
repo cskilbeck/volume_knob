@@ -88,6 +88,19 @@ void swc_off()
 }
 
 //////////////////////////////////////////////////////////////////////
+// Before jumping to the bootloader: stop driving P3.6/P3.7 (float inputs) and
+// give them back to the USB transceiver, as the bootloader expects. The 47k
+// gate pull-downs (R4, R5) hold the MOSFETs off.
+
+void swc_release_pins()
+{
+    swc_off();
+    gpio_init(SWC_PORT, SWC_A_PIN, gpio_input_no_pullup);
+    gpio_init(SWC_PORT, SWC_B_PIN, gpio_input_no_pullup);
+    PIN_FUNC |= bUSB_IO_EN;
+}
+
+//////////////////////////////////////////////////////////////////////
 
 void swc_on_tick()
 {

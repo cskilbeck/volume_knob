@@ -77,9 +77,11 @@
 
 #elif DEVICE == DEVICE_SWC
 
-// Resistive SWC version (pcb/resistive). Same MCU pins as ORIGINAL_V2 but the
-// encoder A/B nets are swapped (RA_IN = P1.7, RB_IN = P1.6) and the USB pins
-// drive the ladder MOSFET gates instead of USB.
+// Resistive SWC version (pcb/resistive), CH554E MSOP-10. Checked against the
+// resistive.PcbDoc netlist and the CH554E pinout (1 P1.4, 2 P1.5, 3 P1.6,
+// 4 P1.7, 5 RST, 6 P3.6, 7 P3.7) on 2026-12-02. NOT the same as ORIGINAL_V2:
+// the LED and button are the other way round, and the encoder A/B nets are
+// swapped. The USB pins drive the ladder MOSFET gates instead of USB.
 
 #define ROTA_PORT PORT1
 #define ROTB_PORT PORT1
@@ -87,12 +89,12 @@
 #define LED_PORT PORT1
 #define SWC_PORT PORT3
 
-#define BTN_PIN 4
-#define LED_PIN 5
-#define ROTB_PIN 6
-#define ROTA_PIN 7
-#define SWC_A_PIN 7    // P3.7 -> R2 -> Q1A gate -> R10 1k5 (RIGHT)
-#define SWC_B_PIN 6    // P3.6 -> R3 -> Q1B gate -> R9 1k (LEFT)
+#define LED_PIN 4      // pin 1, P1.4 -> D1 cathode (anode via R1 1k to 5V)
+#define BTN_PIN 5      // pin 2, P1.5 -> R6 220R -> encoder switch to GND
+#define ROTB_PIN 6     // pin 3, P1.6 = RB_IN
+#define ROTA_PIN 7     // pin 4, P1.7 = RA_IN
+#define SWC_A_PIN 6    // pin 6, P3.6 -> R2 -> GA, Q1 pin 2 -> DA -> R10 1k5 (RIGHT)
+#define SWC_B_PIN 7    // pin 7, P3.7 -> R3 -> GB, Q1 pin 5 -> DB -> R9 1k (LEFT)
 
 #define LED_ON 0
 #define LED_OFF 1

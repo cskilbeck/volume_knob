@@ -6,8 +6,8 @@
 // Both ladder MOSFETs drain onto the single SWC wire, so the interface sees:
 //
 //   neither on  -> open        (idle)
-//   A on        -> R10 = 1k5   (RIGHT / clockwise)
-//   B on        -> R9  = 1k    (LEFT / counter-clockwise)
+//   A on        -> R10 = 1k5   (RIGHT / clockwise)          A = P3.6
+//   B on        -> R9  = 1k    (LEFT / counter-clockwise)   B = P3.7
 //   A and B on  -> 600R        (PRESS)
 
 #define SWC_A (1u << SWC_A_PIN)
@@ -30,6 +30,7 @@
 
 void swc_init();
 void swc_off();
+void swc_release_pins();
 void swc_on_tick();
 void swc_on_rotate(int8 direction);
 void swc_on_press();
