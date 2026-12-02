@@ -1,0 +1,82 @@
+Wire List
+
+<<< Component List >>>
+1u                              C2             C1206
+100n                            C3             C1206
+10u                             C4             C1206
+Green                           D1             LED1206
+USB Mini-B                      J1             USB-MINI-B-THT
+Pogo x5                         PG1            POGO_SWC
+AO4435                          Q1             SOP-8_PMOS
+100k                            R3             R1206
+47k                             R4             R1206
+6k8                             R5             R1206
+1k                              R6             R1206
+12k                             R7             R1206
+74HC14D                         U3             SOIC-14
+
+<<< Wire List >>>
+
+  NODE  REFERENCE  PIN #   PIN NAME       PIN TYPE    PART VALUE
+
+[00015] VBUS
+        C3         2       2              PASSIVE     100n
+        C4         2       2              PASSIVE     10u
+        J1         1       VBUS           PASSIVE     USB Mini-B
+        Q1         S       S              PASSIVE     AO4435
+        R3         2       2              PASSIVE     100k
+        U3         14      VCC            POWER       74HC14D
+
+[00014] SNS_P2
+        U3         4       2Y             OUTPUT      74HC14D
+        U3         5       3A             INPUT       74HC14D
+
+[00013] SNS_P1
+        C2         2       2              PASSIVE     1u
+        R4         2       2              PASSIVE     47k
+        U3         3       2A             INPUT       74HC14D
+
+[00012] SNS_LED_A
+        D1         A       A              PASSIVE     Green
+        R6         1       1              PASSIVE     1k
+
+[00011] SNS_GATE
+        Q1         G       G              PASSIVE     AO4435
+        U3         6       3Y             OUTPUT      74HC14D
+
+[00010] SENSE
+        PG1        5       SENSE          PASSIVE     Pogo x5
+        R3         1       1              PASSIVE     100k
+        R4         1       1              PASSIVE     47k
+
+[00004] GND
+        C2         1       1              PASSIVE     1u
+        C3         1       1              PASSIVE     100n
+        C4         1       1              PASSIVE     10u
+        D1         K       K              PASSIVE     Green
+        J1         5       GND            PASSIVE     USB Mini-B
+        J1         6       SHIELD         PASSIVE     USB Mini-B
+        PG1        4       GND            PASSIVE     Pogo x5
+        R7         1       1              PASSIVE     12k
+        U3         1       1A             INPUT       74HC14D
+        U3         7       GND            POWER       74HC14D
+        U3         9       4A             INPUT       74HC14D
+        U3         11      5A             INPUT       74HC14D
+        U3         13      6A             INPUT       74HC14D
+
+[00003] DUT_5V
+        PG1        1       +5V            PASSIVE     Pogo x5
+        Q1         D       D              PASSIVE     AO4435
+        R5         2       2              PASSIVE     6k8
+        R6         2       2              PASSIVE     1k
+
+[00002] D-
+        J1         2       D-             PASSIVE     USB Mini-B
+        PG1        2       D-             PASSIVE     Pogo x5
+
+[00001] D+
+        J1         3       D+             PASSIVE     USB Mini-B
+        PG1        3       D+             PASSIVE     Pogo x5
+        R5         1       1              PASSIVE     6k8
+        R7         2       2              PASSIVE     12k
+

@@ -1,0 +1,14 @@
+Designator,Quantity,Footprint,Value,Description,JLCPCB
+
+"C2","1","C1206","1u","Capacitor 1206 MLCC","C1848"
+"C3","1","C1206","100n","Capacitor 1206 MLCC","C24497"
+"C4","1","C1206","10u","Capacitor 1206 MLCC","C13585"
+"U3","1","SOIC-14","74HC14D","Hex Schmitt-trigger inverter, SO-14","C5605"
+"D1","1","LED1206","Green","LED 1206 green","C14641"
+"Q1","1","SOP-8_PMOS","AO4435","P-channel MOSFET 30V, SO-8","C2944310"
+"R3","1","R1206","100k","Resistor 1206","C17900"
+"R4","1","R1206","47k","Resistor 1206","C25833"
+"R5","1","R1206","6k8","Resistor 1206","C26034"
+"R6","1","R1206","1k","Resistor 1206","C4410"
+"R7","1","R1206","12k","Resistor 1206","C17912"
+"J1","1","USB-MINI-B-THT","USB Mini-B","USB Mini-B receptacle, right-angle through-hole","C6331168"

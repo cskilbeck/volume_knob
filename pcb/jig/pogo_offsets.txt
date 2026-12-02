@@ -1,0 +1,10 @@
+DUT  NET     X       Y       OffX    OffY
+------------------------------------------
+P4   GND     1.75    1.25    0       0
+P2   P37     3.75    1.25    2.0     0
+P3   P36     5.75    1.25    4.0     0
+P1   +5V     3.75    12.5    2.0     11.25
+P5   GND     5.75    12.5    4.0     11.25
+
+DUT board outline (W, H in mm, from the board origin):
+BOARD   18.0    14.0
