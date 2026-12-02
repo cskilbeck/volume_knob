@@ -15,6 +15,9 @@
 // USB Micro-B female CH554E version
 #define DEVICE_ORIGINAL_V2 3
 
+// CH554E resistive steering-wheel-control (SWC) version, 12V powered, no USB at runtime
+#define DEVICE_SWC 4
+
 #if !defined(DEVICE)
 #error DEVICE is not defined?
 #endif

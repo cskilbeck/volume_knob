@@ -75,6 +75,28 @@
 #define LED_ON 0
 #define LED_OFF 1
 
+#elif DEVICE == DEVICE_SWC
+
+// Resistive SWC version (pcb/resistive). Same MCU pins as ORIGINAL_V2 but the
+// encoder A/B nets are swapped (RA_IN = P1.7, RB_IN = P1.6) and the USB pins
+// drive the ladder MOSFET gates instead of USB.
+
+#define ROTA_PORT PORT1
+#define ROTB_PORT PORT1
+#define BTN_PORT PORT1
+#define LED_PORT PORT1
+#define SWC_PORT PORT3
+
+#define BTN_PIN 4
+#define LED_PIN 5
+#define ROTB_PIN 6
+#define ROTA_PIN 7
+#define SWC_A_PIN 7    // P3.7 -> R2 -> Q1A gate -> R10 1k5 (RIGHT)
+#define SWC_B_PIN 6    // P3.6 -> R3 -> Q1B gate -> R9 1k (LEFT)
+
+#define LED_ON 0
+#define LED_OFF 1
+
 #else
 
 #error DEVICE NOT DEFINED!?

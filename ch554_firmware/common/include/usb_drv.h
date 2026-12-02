@@ -80,4 +80,8 @@ void usb_init();
 void usb_wait_for_connection();
 void usb_send(usb_endpoint_t endpoint, uint8 len);
 bool usb_is_endpoint_idle(usb_endpoint_t endpoint);
+// SDCC puts any visible __interrupt prototype into the vector table,
+// so projects built without usb_drv.c (NO_USB) must not see it
+#if !defined(NO_USB)
 void usb_isr(void) __interrupt(INT_NO_USB);
+#endif

@@ -23,7 +23,7 @@ CFLAGS := -mmcs51 \
 LFLAGS := $(CFLAGS)
 TARGET := $(BIN)$(PROJECT)
 
-SOURCES := $(foreach dir, $(SRC), $(wildcard $(dir)*.c))
+SOURCES := $(filter-out $(addprefix %/, $(EXCLUDE_SRC)), $(foreach dir, $(SRC), $(wildcard $(dir)*.c)))
 
 SOURCE_FILENAMES := $(foreach src, $(SOURCES), $(notdir $(src)))
 

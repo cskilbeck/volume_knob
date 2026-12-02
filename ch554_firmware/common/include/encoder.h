@@ -22,6 +22,12 @@
 #define ROTATE_CW 1
 #define ROTATE_CCW -1
 
+#elif DEVICE == DEVICE_SWC
+
+// TODO: confirm on the first prototype (swap if clockwise sends LEFT)
+#define ROTATE_CW 1
+#define ROTATE_CCW -1
+
 #else
 
 #error NO DEVICE DEFINED
