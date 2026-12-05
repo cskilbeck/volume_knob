@@ -1,0 +1,32 @@
+# Written by make_wch554e_lib.py - symbols for LibSymbols.pas (micrometres)
+# COMP name designator description footprint value lcsc part part-count
+# PART n                                 (later objects belong to sub-part n; default 1)
+# RECT x0 y0 x1 y1 colour fill
+# LINE colour x1 y1 x2 y2 [x3 y3 ...]
+# POLY colour fill x1 y1 x2 y2 x3 y3 [...]
+# ARC xc yc r start-angle end-angle colour
+# PIN designator name type x y orientation length show-name show-designator
+COMP	RES_0402_680R	R?	Resistor 0402	R0402	680r	C25130	0402WGF6800TCE	1
+RECT	-2000	-600	2000	600	8847372	12632256
+PIN	1	1	Passive	-2000	0	180	2000	0	0
+PIN	2	2	Passive	2000	0	0	2000	0	0
+END
+COMP	RES_0402_5K1	R?	Resistor 0402	R0402	5k1	C25905	0402WGF5101TCE	1
+RECT	-2000	-600	2000	600	8847372	12632256
+PIN	1	1	Passive	-2000	0	180	2000	0	0
+PIN	2	2	Passive	2000	0	0	2000	0	0
+END
+COMP	RES_0402_10K	R?	Resistor 0402	R0402	10k	C25744	0402WGF1002TCE	1
+RECT	-2000	-600	2000	600	8847372	12632256
+PIN	1	1	Passive	-2000	0	180	2000	0	0
+PIN	2	2	Passive	2000	0	0	2000	0	0
+END
+COMP	POT_RK097_B10K	RV?	Potentiometer 10k linear, RK097 9mm vertical; pin 4 = mounting legs (GND)	RK097	B10K		RK097N B10K	1
+RECT	-2000	-600	2000	600	8847372	12632256
+LINE	8847372	0	2000	0	1400
+POLY	8847372	8847372	-400	1400	400	1400	0	600
+PIN	1	1	Passive	-2000	0	180	2000	0	1
+PIN	2	W	Passive	0	2000	90	2000	0	1
+PIN	3	3	Passive	2000	0	0	2000	0	1
+PIN	4	MNT	Passive	0	-2000	270	2000	0	1
+END

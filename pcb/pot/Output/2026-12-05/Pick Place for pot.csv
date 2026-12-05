@@ -1,0 +1,27 @@
+Altium Designer Pick and Place Locations
+E:\dev\hid_kbd\pcb\pot\Output\2026-12-05\Pick Place for pot.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       05 12 26
+Time:       02:14
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mm
+
+"Designator","Center-X(mm)","Center-Y(mm)","Layer","Rotation"
+"RV1","7.0000","5.1000","BottomLayer","270"
+"USB","7.0000","13.0160","TopLayer","180"
+"U1","9.1000","4.7750","TopLayer","90"
+"R10","2.1837","6.7567","TopLayer","0"
+"R3","5.7250","8.3490","TopLayer","270"
+"R2","8.7648","8.5500","TopLayer","270"
+"R1","12.9554","3.0510","TopLayer","270"
+"F2","4.5488","8.4345","TopLayer","270"
+"D8","4.2512","6.4000","TopLayer","270"
+"D7","7.9780","7.1250","TopLayer","0"
+"D6","6.4437","7.1020","TopLayer","180"
+"D1","12.1226","1.2236","TopLayer","0"
+"C7","4.6453","4.5266","TopLayer","0"
+"C6","4.6750","3.1750","TopLayer","0"

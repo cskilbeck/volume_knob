@@ -1,4 +1,4 @@
-# Written by make_jig_lib.py - symbols for JigSymbols.pas (micrometres)
+# Written by make_jig_lib.py - symbols for LibSymbols.pas (micrometres)
 # COMP name designator description footprint value lcsc part part-count
 # PART n                                 (later objects belong to sub-part n; default 1)
 # RECT x0 y0 x1 y1 colour fill

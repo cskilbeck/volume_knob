@@ -6,8 +6,9 @@
     SOD-523   C85382     PESD24VS1UB pads K / A  (cathode = left)
     SOT-363   C5190214   2N7002DW   1=S1 2=G1 3=D2 4=S2 5=G2 6=D1 (pin 1 bottom-left)
     SOT-89-3  C20628877  78L05      1=OUT 2=GND(tab) 3=IN
+    R1206     C17957     220R       pads 1 / 2   (input series resistor, replaces PTC F1 / F1206)
   Usage: open resistive.PcbLib, then File > Run Script... > browse to this file > AddFootprints.
-  Existing footprints with the same name are skipped.
+  Existing footprints with the same name are skipped (listed in the final message).
   Silkscreen on Top Overlay, courtyard on Mechanical 15, 3D STEP bodies on Mechanical 13. }
 
 Const
@@ -16,9 +17,11 @@ Const
   CRT_W     = 0.05;
 
 Var
-  Lib   : IPCB_Library;
-  Board : IPCB_Board;
-  Comp  : IPCB_LibComponent;
+  Lib     : IPCB_Library;
+  Board   : IPCB_Board;
+  Comp    : IPCB_LibComponent;
+  Added   : String;
+  Skipped : String;
 
 { PcbLib footprint coordinates are relative to the footprint origin - no board origin offset }
 Function PX(V : Double) : Integer;
@@ -42,9 +45,10 @@ Begin
   Result := False;
   If Lib.GetComponentByName(Name) <> Nil Then
   Begin
-    ShowMessage('Footprint ' + Name + ' already exists - skipped');
+    Skipped := Skipped + ' ' + Name;
     Exit;
   End;
+  Added := Added + ' ' + Name;
   Comp := PCBServer.CreatePCBLibComp;
   Comp.Name := Name;
   Comp.Description := Descr;
@@ -219,6 +223,19 @@ Begin
   AddStep('SOD-523.step');
 End;
 
+{ EasyEDA C17957: pads 1.21 x 1.70 at +/-1.48 (same land as F1206 to within 0.03mm,
+  so it drops onto the existing F1 pads). Silk only between the pads to save space. }
+Procedure Make_R1206;
+Begin
+  If Not StartComp('R1206', '1206 chip resistor, pads 1 / 2', 0.60) Then Exit;
+  AddPad('1', -1.48, 0, 1.21, 1.70, eRectangular);
+  AddPad('2',  1.48, 0, 1.21, 1.70, eRectangular);
+  Silk(-0.55, -1.00, 0.55, -1.00);
+  Silk(-0.55,  1.00, 0.55,  1.00);
+  Courtyard(-2.34, -1.10, 2.34, 1.10);
+  AddStep('R1206.step');
+End;
+
 Procedure AddFootprints;
 Begin
   Lib := PCBServer.GetCurrentPCBLibrary;
@@ -228,6 +245,8 @@ Begin
     Exit;
   End;
   Board := Lib.Board;
+  Added := '';
+  Skipped := '';
 
   PCBServer.PreProcess;
   Make_SOD323;
@@ -235,8 +254,12 @@ Begin
   Make_SOT363;
   Make_SOT89;
   Make_SOD523;
+  Make_R1206;
   PCBServer.PostProcess;
 
   Lib.Board.ViewManager_FullUpdate;
-  ShowMessage('Done - check each footprint (and its 3D body) before use.');
+  If Added = '' Then Added := ' (none)';
+  If Skipped = '' Then Skipped := ' (none)';
+  ShowMessage('Added:' + Added + #13#10 + 'Already existed, skipped:' + Skipped + #13#10 +
+              'Check each new footprint (and its 3D body) before use.');
 End;

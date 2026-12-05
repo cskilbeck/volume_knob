@@ -1,11 +1,14 @@
 """Writes the data files the Altium scripts read, next to jig.SchLib / jig.PcbLib:
 
-    jig-footprints.txt   read by JigFootprints.pas  (micrometres, Altium axes: +Y up)
-    jig-symbols.txt      read by JigSymbols.pas     (micrometres)
+    jig-footprints.txt   read by pcb/scripts/LibFootprints.pas  (micrometres, Altium axes: +Y up)
+    jig-symbols.txt      read by pcb/scripts/LibSymbols.pas     (micrometres)
 
 Edit the tables below and re-run:   python scripts/make_jig_lib.py
-then in Altium run BuildJigFootprints / BuildJigSymbols again. Both scripts
-delete and recreate every footprint / symbol named in the data file.
+then in Altium run BuildFootprints / BuildSymbols (pcb/scripts/LibScripts.PrjScr)
+with jig.PcbLib / jig.SchLib active. Both scripts delete and recreate every
+footprint / symbol named in the data file.
+
+The helpers and writers here are also imported by pcb/pot/scripts/make_pot_lib.py.
 
 Footprint geometry comes from the EasyEDA footprints for the LCSC parts
 (easyeda2kicad), with Y flipped (KiCad +Y is down) and the SMD pads made
@@ -342,7 +345,7 @@ def um(v):
 
 
 def write_footprints(path):
-    out = ["# Written by make_jig_lib.py - footprints for JigFootprints.pas (micrometres, +Y up)",
+    out = ["# Written by make_jig_lib.py - footprints for LibFootprints.pas (micrometres, +Y up)",
            "# FP name height description",
            "# PAD name x y w h shape hole plated slot   shape: R rounded-rect, S rect, C round, O obround;",
            "#     slot > 0: slotted hole, `hole` wide and `slot` long, along the pad's long axis",
@@ -373,7 +376,7 @@ def write_footprints(path):
 
 
 def write_symbols(path):
-    out = ["# Written by make_jig_lib.py - symbols for JigSymbols.pas (micrometres)",
+    out = ["# Written by make_jig_lib.py - symbols for LibSymbols.pas (micrometres)",
            "# COMP name designator description footprint value lcsc part part-count",
            "# PART n                                 (later objects belong to sub-part n; default 1)",
            "# RECT x0 y0 x1 y1 colour fill",

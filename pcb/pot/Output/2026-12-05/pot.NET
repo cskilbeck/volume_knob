@@ -1,0 +1,94 @@
+Wire List
+
+<<< Component List >>>
+CON2                            3V3            CON2
+1uF                             C6             MLCC_0603
+1uF                             C7             MLCC_0603
+20mA                            D1             SMT_LED_0603
+TVS_DIODE                       D6             TVS_DIODE
+TVS_DIODE                       D7             TVS_DIODE
+TVS_DIODE                       D8             TVS_DIODE
+1A                              F2             FUSE 0603_1608 0.5MM
+CON2                            PGM            CON2
+680r                            R1             R0402
+5k1                             R2             R0402
+5k1                             R3             R0402
+10k                             R10            R0402
+B10K                            RV1            RK097
+CH554E                          U1             MSOP10
+USB_C_16_PIN                    USB            USB_C_16PIN
+
+<<< Wire List >>>
+
+  NODE  REFERENCE  PIN #   PIN NAME       PIN TYPE    PART VALUE
+
+[00017] VUSB
+        C7         2       B              PASSIVE     1uF
+        D8         1       K              PASSIVE     TVS_DIODE
+        F2         2       2              POWER       1A
+        R1         1       1              PASSIVE     680r
+        RV1        3       3              PASSIVE     B10K
+        U1         9       VCC            POWER       CH554E
+
+[00016] VIN
+        F2         1       1              POWER       1A
+        USB        2       VBUS           PASSIVE     USB_C_16_PIN
+        USB        11      VBUS           PASSIVE     USB_C_16_PIN
+
+[00015] USB_D_P
+        D6         1       K              PASSIVE     TVS_DIODE
+        R10        2       2              PASSIVE     10k
+        U1         6       P3.6/UDP       I/O         CH554E
+        USB        6       DP1            PASSIVE     USB_C_16_PIN
+        USB        8       DP2            PASSIVE     USB_C_16_PIN
+
+[00014] USB_D_N
+        D7         1       K              PASSIVE     TVS_DIODE
+        U1         7       P3.7/UDM       I/O         CH554E
+        USB        5       DN2            PASSIVE     USB_C_16_PIN
+        USB        7       DN1            PASSIVE     USB_C_16_PIN
+
+[00013] POT
+        RV1        2       W              PASSIVE     B10K
+        U1         1       P1.4/T2_/CAP1_/I/O         CH554E
+
+[00012] PGM
+        PGM        1       1              PASSIVE     CON2
+        R10        1       1              PASSIVE     10k
+
+[00006] LED_C
+        D1         1       K              PASSIVE     20mA
+        U1         2       P1.5/MOSI/PWM1/I/O         CH554E
+
+[00005] LED_A
+        D1         2       A              PASSIVE     20mA
+        R1         2       2              PASSIVE     680r
+
+[00004] GND
+        C6         1       A              PASSIVE     1uF
+        C7         1       A              PASSIVE     1uF
+        D6         2       A              PASSIVE     TVS_DIODE
+        D7         2       A              PASSIVE     TVS_DIODE
+        D8         2       A              PASSIVE     TVS_DIODE
+        R2         2       2              PASSIVE     5k1
+        R3         2       2              PASSIVE     5k1
+        RV1        1       1              PASSIVE     B10K
+        RV1        4       MNT            PASSIVE     B10K
+        U1         5       RST/T2EX_/CAP2_I/O         CH554E
+        U1         8       GND            POWER       CH554E
+        USB        1       GND            PASSIVE     USB_C_16_PIN
+        USB        12      GND            PASSIVE     USB_C_16_PIN
+
+[00003] CC2
+        R3         1       1              PASSIVE     5k1
+        USB        10      CC2            PASSIVE     USB_C_16_PIN
+
+[00002] CC1
+        R2         1       1              PASSIVE     5k1
+        USB        4       CC1            PASSIVE     USB_C_16_PIN
+
+[00001] 3v3
+        3V3        1       1              PASSIVE     CON2
+        C6         2       B              PASSIVE     1uF
+        U1         10      V33            POWER       CH554E
+
