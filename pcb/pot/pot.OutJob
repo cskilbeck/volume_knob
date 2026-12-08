@@ -237,11 +237,11 @@ ShowComponentParameters2=1
 GlobalBookmarks2=0
 PDFACompliance2=Disabled
 PDFVersion2=Default
-OutputFilePath3=E:\dev\hid_kbd\pcb\pot\Output\2026-12-04\
+OutputFilePath3=E:\dev\hid_kbd\pcb\pot\Output\2026-12-05_Single\
 ReleaseManaged3=0
 OutputBasePath3=Output\
-OutputPathMedia3==CurrentDate
-OutputPathMediaValue3==CurrentDate
+OutputPathMedia3==CurrentDate+_Single
+OutputPathMediaValue3==CurrentDate+_Single
 OutputPathOutputer3=
 OutputPathOutputerPrefix3=
 OutputPathOutputerValue3=
@@ -280,7 +280,7 @@ OpenOutput5=0
 [GeneratedFilesSettings]
 RelativeOutputPath2=Output\pot.PDF
 OpenOutputs2=0
-RelativeOutputPath3=E:\dev\hid_kbd\pcb\pot\Output\2026-12-04\
+RelativeOutputPath3=E:\dev\hid_kbd\pcb\pot\Output\2026-12-05_Single\
 OpenOutputs3=0
 AddToProject3=0
 TimestampFolder3=0

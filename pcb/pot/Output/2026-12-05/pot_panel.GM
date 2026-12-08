@@ -2,19 +2,19 @@
 G04 Layer_Color=0*
 %FSLAX45Y45*%
 %MOMM*%
-%TF.SameCoordinates,00F3EDCB-B5EA-46FF-844C-FB1434C928BC*%
+%TF.SameCoordinates,4A477247-8705-4964-BDD0-B0482DDA22E2*%
 %TF.FilePolarity,Positive*%
 %TF.FileFunction,Profile,NP*%
 %TF.Part,CustomerPanel*%
 G01*
 G75*
 %TA.AperFunction,Profile*%
-%ADD54C,0.02540*%
-D54*
+%ADD50C,0.02540*%
+D50*
 X0Y0D02*
 Y10000000D01*
 X10000000D01*
 Y0D01*
 X0D01*
-%TF.MD5,a263133722b9c0e6204bf840eeec06bf*%
+%TF.MD5,15504750c53fe89abe4017035c80ca36*%
 M02*

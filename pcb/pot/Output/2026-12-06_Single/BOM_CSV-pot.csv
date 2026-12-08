@@ -1,0 +1,12 @@
+Designator,Quantity,Comment,Description,Footprint,JLCPCB Part #
+
+"D6, D7, D8","3","","TVS Diode","TVS_DIODE","C151980"
+"U1","1","","CH554E","MSOP10","C111293"
+"USB","1","","USB Receptacle TYPE-C 16PIN 2MD","USB_C_16PIN","C2765186"
+"F2","1","1A","Resettable fuse","FUSE 0603_1608 0.5MM","C210357"
+"C6, C7","2","1uF","MLCC","MLCC_0603","C29936"
+"R2, R3","2","5k1","Resistor 0402","R0402","C25905"
+"R10","1","10k","Resistor 0402","R0402","C25744"
+"D1","1","20mA","LED","SMT_LED_0603","C205445"
+"R1","1","680r","Resistor 0402","R0402","C25130"
+"RV1","1","B10K","Potentiometer 10k linear, RK097 9mm vertical; pin 4 = mounting legs (GND)","RK097",""
