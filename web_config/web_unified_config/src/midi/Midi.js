@@ -3,6 +3,7 @@
 
 import { ref, computed } from 'vue'
 import { make_dummy_midi_ports } from './dummy_midi.js'
+import { POT_RAW_MAX, POT_FLAGS, pot_map, pot_tx } from './pot_map.js'
 
 const CONFIG_LEN = 26;
 
@@ -295,6 +296,62 @@ const adapter_default_config = {
 };
 
 //////////////////////////////////////////////////////////////////////
+// Tiny MIDI Pot (ch554_firmware/pot) — model 0x3324, device type 0x2.
+//
+// Same transport as the knob. Its config is pot_config_t in the firmware's
+// pot_config.h: 26 bytes, packed by construction (SDCC never pads), with a
+// STATIC_ASSERT on the size. As with the adapter, the map is positional.
+//
+// The firmware ACCEPTS only its own exact version byte, so `config_version`
+// round-trips from the device and must not be replaced with POT_CONFIG_VERSION
+// when storing.
+
+const DEVTYPE_POT = 0x2;
+
+const POT_MODEL_NUMBER_LOW = 0x24;   // 0x3324
+const POT_MODEL_NUMBER_HIGH = 0x33;
+
+const POT_CONFIG_LEN = 26;
+const POT_CONFIG_VERSION = (DEVTYPE_POT << 4) | 0x1;
+
+const pot_config_map = [
+    ["uint8", "config_version"],
+    ["uint8", "channel"],
+    ["uint8", "cc_msb"],
+    ["uint8", "cc_lsb"],
+    ["uint16", "flags"],
+    ["uint16", "in_min"],
+    ["uint16", "in_max"],
+    ["uint16", "out_min"],
+    ["uint16", "out_max"],
+    ["uint8", "travel_lo"],
+    ["uint8", "travel_hi"],
+    ["uint8", "jitter_filter"],
+    ["uint8", "smoothing"],
+    ["uint8", "led_mode"],
+    ["uint8", "led_brightness"],
+    ["uint8", "pad0"], ["uint8", "pad1"], ["uint8", "pad2"],
+    ["uint8", "pad3"], ["uint8", "pad4"], ["uint8", "pad5"],
+];
+
+export const POT_LED_MODE = { off: 0, flash_on_change: 1, flash_at_limit: 2, track_value: 3 };
+
+const pot_default_config = {
+    config_version: POT_CONFIG_VERSION,
+    channel: 0,
+    cc_msb: 7,
+    cc_lsb: 39,
+    flags: 0,
+    in_min: 0, in_max: POT_RAW_MAX,
+    out_min: 0, out_max: 16383,
+    travel_lo: 0, travel_hi: 100,
+    jitter_filter: 24, smoothing: 2,
+    led_mode: POT_LED_MODE.flash_at_limit,
+    led_brightness: 100,
+    pad0: 0, pad1: 0, pad2: 0, pad3: 0, pad4: 0, pad5: 0,
+};
+
+//////////////////////////////////////////////////////////////////////
 // Device registry, keyed by model number.
 //
 // Everything that differs between devices in this family lives here, so that
@@ -332,10 +389,25 @@ const DEVICE_TYPES = [
         max_format: config_format_version(ADAPTER_CONFIG_VERSION),
         can_flash: false,
     },
+    {
+        label: "Tiny MIDI Pot",
+        component: "MidiPotDevice",
+        device_type: DEVTYPE_POT,
+        model: [POT_MODEL_NUMBER_LOW, POT_MODEL_NUMBER_HIGH],
+        config_len: POT_CONFIG_LEN,
+        config_map: pot_config_map,
+        default_config: pot_default_config,
+        flags: POT_FLAGS,
+        min_format: config_format_version(POT_CONFIG_VERSION),
+        max_format: config_format_version(POT_CONFIG_VERSION),
+        // Same CH554 bootloader as the knob, reached by SysEx 0x05.
+        can_flash: true,
+    },
 ];
 
 const KNOB_TYPE = DEVICE_TYPES[0];
 const ADAPTER_TYPE = DEVICE_TYPES[1];
+const POT_TYPE = DEVICE_TYPES[2];
 
 function device_type_for_model(lo, hi) {
     return DEVICE_TYPES.find(t => t.model[0] === lo && t.model[1] === hi) || null;
@@ -685,8 +757,21 @@ function bytes_to_hex_string(data, len, separator) {
 
 function send_midi(midi_device, data) {
 
+    // Never send to a port whose device has gone. on_state_change nulls the
+    // output on unplug, and Chromium keeps unplugged ports in midi.outputs
+    // marked 'disconnected': SysEx sent into one of those reaches the OS MIDI
+    // stack with no device behind it.
+    const output = midi_device.output;
+    if (!output || output.state !== 'connected') {
+        return;
+    }
     // console.log(`SEND: ${bytes_to_hex_string(data, data.length, " ")}`);
-    midi_device.output.send(data);
+    try {
+        output.send(data);
+    } catch (err) {
+        // unplugged between the check and the send
+        console.log(`send to ${output.name} failed: ${err}`);
+    }
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -718,7 +803,15 @@ function init_devices() {
 
     console.log(`${midi.inputs.size} inputs, ${midi.outputs.size} outputs`);
 
+    // Chromium keeps every port it has ever seen in these maps, unplugged ones
+    // marked 'disconnected'. Each knob has its own USB serial, so Windows gives
+    // every knob new ports, and a session of swapping knobs piles them up.
+    // Skip them: adding a midimessage listener implicitly opens the port, and
+    // the identity request below is SysEx that would go to a device that's gone.
     for (const input of midi.inputs.values()) {
+        if (input.state !== 'connected') {
+            continue;
+        }
         console.log(`Found ${input.name} at ${input.id}`);
         input.removeEventListener("midimessage", on_midi_message);
         input.addEventListener("midimessage", on_midi_message);
@@ -726,6 +819,10 @@ function init_devices() {
 
     for (const output of midi.outputs.values()) {
 
+        if (output.state !== 'connected') {
+            console.log(`Skipping ${output.name} at ${output.id}: ${output.state}`);
+            continue;
+        }
         console.log(`Found ${output.name} at ${output.id}`);
 
         let device = existing_by_key[output.id];
@@ -795,7 +892,7 @@ function init_devices() {
 
 function connect_device(d) {
 
-    d.output.send([0xF0, 0x7E, d.device_index & 0x7f, 0x06, sysex_request_device_id, 0xF7]);
+    send_midi(d, [0xF0, 0x7E, d.device_index & 0x7f, 0x06, sysex_request_device_id, 0xF7]);
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -944,7 +1041,12 @@ function on_midi_message(event) {
                         if (d !== undefined) {
                             console.log(`Device ${d.name} wrote flash data`);
                             if (d.on_config_saved != null) {
-                                d.on_config_saved(d);
+                                // Firmware appends a status byte: 0x01 stored,
+                                // anything else refused (the pot sends 0x7F,
+                                // e.g. for a config of the wrong version). A
+                                // device that sends none is treated as ok.
+                                const ok = data.length < 7 || data[5] === 0x01;
+                                d.on_config_saved(d, ok);
                             }
                         }
                     } break;
@@ -1091,6 +1193,8 @@ function add_dummy_device(type) {
         sysex_response_device_id,
         sysex_response_get_flash,
         sysex_response_set_flash_ack,
+        sysex_request_probe,
+        sysex_response_probe,
     });
 
     const idx = device_index;
@@ -1137,6 +1241,38 @@ function add_dummy_device(type) {
         }, 900);
     }
 
+    // The pot demo is a knob being turned slowly back and forth. It runs the
+    // same mapping as the firmware against whatever config was last stored to
+    // it, so storing a new CC range or curve visibly changes what it sends,
+    // and the live position bar answers probes like the real thing.
+    if (t === POT_TYPE) {
+        let phase = 0;
+        let raw = 0, held = 0, last_tx = -1;
+        ports.set_probe_source(() => {
+            const out = pot_map(held, config_from_bytes(ports.get_stored_bytes(), t));
+            const v = [raw, raw, held, out];
+            return v.flatMap(x => [x & 0xff, (x >> 8) & 0xff]);
+        });
+        device._demo_timer = setInterval(() => {
+            phase += 0.02;
+            raw = Math.round((Math.sin(phase) + 1) / 2 * POT_RAW_MAX);
+            const c = config_from_bytes(ports.get_stored_bytes(), t);
+            const j = c.jitter_filter;
+            if (raw > held + j) held = raw - j;
+            else if (raw + j < held) held = raw + j;
+            const tx = pot_tx(pot_map(held, c), c);
+            if (tx === last_tx) return;
+            last_tx = tx;
+            const st = 0xB0 | (c.channel & 0xf);
+            if (c.flags & POT_FLAGS.pf_14bit) {
+                ports.emit_raw([st, c.cc_msb & 0x7f, (tx >> 7) & 0x7f]);
+                ports.emit_raw([st, c.cc_lsb & 0x7f, tx & 0x7f]);
+            } else {
+                ports.emit_raw([st, c.cc_msb & 0x7f, tx & 0x7f]);
+            }
+        }, 50);
+    }
+
     ports.input.removeEventListener("midimessage", on_midi_message);
     ports.input.addEventListener("midimessage", on_midi_message);
 
@@ -1148,7 +1284,11 @@ function add_dummy_device(type) {
     // Drive the existing handshake: device-ID → flash-read → on_config_loaded.
     connect_device(device);
 
-    start_auto_rotate(device, ports);
+    // Only the knob's demo rotates: the auto-rotate timer is a single global
+    // that its removal clears, so starting it for any other demo leaked it.
+    if (t === KNOB_TYPE) {
+        start_auto_rotate(device, ports);
+    }
 }
 
 function remove_dummy_device(type) {
@@ -1178,6 +1318,12 @@ const has_dummy_adapter = computed(
 function add_dummy_adapter() { add_dummy_device(ADAPTER_TYPE); }
 function remove_dummy_adapter() { remove_dummy_device(ADAPTER_TYPE); }
 
+const has_dummy_pot = computed(
+    () => midi_devices.value.some(d => d.name === `Demo ${POT_TYPE.label}`));
+
+function add_dummy_pot() { add_dummy_device(POT_TYPE); }
+function remove_dummy_pot() { remove_dummy_device(POT_TYPE); }
+
 //////////////////////////////////////////////////////////////////////
 
 export default {
@@ -1202,5 +1348,8 @@ export default {
     add_dummy_adapter,
     remove_dummy_adapter,
     has_dummy_adapter,
+    add_dummy_pot,
+    remove_dummy_pot,
+    has_dummy_pot,
     DEVICE_TYPES,
 }

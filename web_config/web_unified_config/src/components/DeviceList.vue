@@ -5,6 +5,7 @@ import HIDDevice_2 from './HIDDevice_2.vue'
 import HIDDevicePending from './HIDDevicePending.vue'
 import MidiDevice from './MidiDevice.vue'
 import MidiAdapterDevice from './MidiAdapterDevice.vue'
+import MidiPotDevice from './MidiPotDevice.vue'
 import { site } from '../site.js'
 
 const props = defineProps({
@@ -34,6 +35,7 @@ function hid_component(device) {
 const MIDI_COMPONENTS = {
     MidiDevice,
     MidiAdapterDevice,
+    MidiPotDevice,
 };
 
 // ...and then narrowed to the devices THIS SITE is for. A single-device site

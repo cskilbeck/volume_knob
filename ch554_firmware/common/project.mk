@@ -9,6 +9,7 @@
 # 	DEVKIT			- Devkit
 #	ORIGINAL_V2		- CH554E USB Micro-B Female
 #	SWC			- CH554E resistive steering-wheel-control (swc/ project only)
+#	POT			- CH554E Tiny MIDI Pot (pot/ project only; pot/ also builds DEVKIT)
 #
 # A project Makefile may also set, before including this file:
 #	FREQ_SYS		- system clock (default 24MHz)

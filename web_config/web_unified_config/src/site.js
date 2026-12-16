@@ -41,12 +41,14 @@ export const PROFILES = {
     midiknob: {
         key: 'midiknob',
         host: 'midiknob.com',
-        title: 'Tiny MIDI Knob Configurator',
+        title: 'Tiny MIDI Knob & Pot Configurator',
         product: 'Tiny MIDI Knob',
-        blurb: 'Configures the MIDI version of the Tiny USB Knob.',
+        blurb: 'Configures the Tiny MIDI Knob (the MIDI version of the Tiny USB Knob) and the Tiny MIDI Pot.',
         transports: ['midi'],
-        midi_components: ['MidiDevice'],
-        demos: ['midi'],
+        // The pot lives here too: same family, same customers, and someone
+        // holding either one will type midiknob.com.
+        midi_components: ['MidiDevice', 'MidiPotDevice'],
+        demos: ['midi', 'pot'],
         store_url: 'https://tiny-little-things.square.site/',
         partial_banners: false,
         firefox_notice: true,
@@ -80,10 +82,10 @@ export const PROFILES = {
         host: 'usbknob.com',
         title: 'Tiny USB Things Configurator',
         product: 'Tiny USB Things',
-        blurb: 'Configures every Tiny USB Things gadget: the HID and MIDI versions of the Tiny USB Knob, and the TRS MIDI Adapter.',
+        blurb: 'Configures every Tiny USB Things gadget: the HID and MIDI versions of the Tiny USB Knob, the Tiny MIDI Pot, and the TRS MIDI Adapter.',
         transports: ['hid', 'midi'],
-        midi_components: ['MidiDevice', 'MidiAdapterDevice'],
-        demos: ['hid', 'midi', 'adapter'],
+        midi_components: ['MidiDevice', 'MidiPotDevice', 'MidiAdapterDevice'],
+        demos: ['hid', 'midi', 'pot', 'adapter'],
         store_url: 'https://www.etsy.com/uk/shop/TinyLittleGadgets',
         partial_banners: true,
         firefox_notice: false,
@@ -114,6 +116,7 @@ const HOSTS = {
 export const COMPONENT_HOME = {
     MidiDevice: { url: 'https://midiknob.com', name: 'Tiny MIDI Knob' },
     MidiAdapterDevice: { url: 'https://midiadapter.com', name: 'TRS MIDI Adapter' },
+    MidiPotDevice: { url: 'https://midiknob.com', name: 'Tiny MIDI Pot' },
 };
 
 export function resolve_profile(hostname, search) {
@@ -121,9 +124,17 @@ export function resolve_profile(hostname, search) {
     if (override && PROFILES[override]) {
         return PROFILES[override];
     }
+    // Local testing: <real host>.localhost behaves as the real host, so
+    // http://midiknob.com.localhost:5179 is midiknob.com. Chrome resolves every
+    // *.localhost name to this machine and treats it as a secure context, which
+    // Web MIDI and Web HID both require. See TESTING.md.
+    let host = (hostname || '').toLowerCase();
+    if (host.endsWith('.localhost')) {
+        host = host.slice(0, -'.localhost'.length);
+    }
     // Unknown hosts — localhost, a bare IP, any future preview host — get the
     // everything-view, which is also the support view.
-    return PROFILES[HOSTS[(hostname || '').toLowerCase()] ?? 'all'];
+    return PROFILES[HOSTS[host] ?? 'all'];
 }
 
 // The `typeof location` guard is what lets the build script import this file

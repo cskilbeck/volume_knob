@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/build-sites.mjs",
     "build:bundle": "vite build",
     "test:hid": "node --test \"test/*.test.mjs\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:sites": "node scripts/serve-sites.mjs"
   },
   "dependencies": {
     "bootstrap": "^5.3.8",

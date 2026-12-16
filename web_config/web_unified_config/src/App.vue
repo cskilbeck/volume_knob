@@ -151,6 +151,18 @@ function toggle_midi_demo() {
   else midi.add_dummy_device();
 }
 
+function toggle_pot_demo() {
+  if (midi.has_dummy_pot.value) midi.remove_dummy_pot();
+  else midi.add_dummy_pot();
+}
+
+// What goes in the "Demo MIDI" dropdown, in order, filtered by site.
+const MIDI_DEMOS = [
+  { key: 'midi', label: 'Tiny MIDI Knob (encoder)', active: () => midi.has_dummy.value, toggle: toggle_midi_demo },
+  { key: 'pot', label: 'Tiny MIDI Pot', active: () => midi.has_dummy_pot.value, toggle: toggle_pot_demo },
+];
+const midi_demos = MIDI_DEMOS.filter(d => site.demos.includes(d.key));
+
 function toggle_adapter_demo() {
   if (midi.has_dummy_adapter.value) midi.remove_dummy_adapter();
   else midi.add_dummy_adapter();
@@ -204,9 +216,22 @@ const wrong_door = computed(() => {
           <button v-if="site.demos.includes('hid')" class="btn border border-secondary tertiary-bg btn-sm mx-1 rounded-0" @click="toggle_hid_demo()">
             {{ hid.has_dummy.value ? '− Demo HID' : '+ Demo HID' }}
           </button>
-          <button v-if="site.demos.includes('midi')" class="btn border border-secondary tertiary-bg btn-sm mx-1 rounded-0" @click="toggle_midi_demo()">
-            {{ midi.has_dummy.value ? '− Demo MIDI' : '+ Demo MIDI' }}
-          </button>
+          <!-- The two MIDI gadgets share one dropdown: same site, same family,
+               and two near-identical buttons side by side read as a mistake. -->
+          <div v-if="midi_demos.length" class="btn-group mx-1">
+            <button class="btn border border-secondary tertiary-bg btn-sm rounded-0 dropdown-toggle"
+                    type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Demo MIDI
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end rounded-0">
+              <li v-for="d in midi_demos" :key="d.key">
+                <a class="dropdown-item small" href="#" @click.prevent="d.toggle()">
+                  <span class="d-inline-block text-center" style="width:1.2em">{{ d.active() ? '−' : '+' }}</span>
+                  {{ d.label }}
+                </a>
+              </li>
+            </ul>
+          </div>
           <button v-if="site.demos.includes('adapter')" class="btn border border-secondary tertiary-bg btn-sm mx-1 rounded-0" @click="toggle_adapter_demo()">
             {{ midi.has_dummy_adapter.value ? '− Demo Adapter' : '+ Demo Adapter' }}
           </button>
@@ -255,7 +280,7 @@ const wrong_door = computed(() => {
 
       <div class="alert alert-warning rounded-0 py-2 px-3 small" v-if="partial_support && !got_midi_api">
         <strong>This browser does not support Web MIDI.</strong>
-        The TRS MIDI Adapter and the MIDI version of the Tiny USB Knob cannot be
+        The TRS MIDI Adapter, the Tiny MIDI Pot and the MIDI version of the Tiny USB Knob cannot be
         configured here. HID keyboards still work.
         <a href="https://caniuse.com/midi" target="_blank" rel="noreferrer noopener">Which
           browsers support Web MIDI</a>.

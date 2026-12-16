@@ -18,6 +18,9 @@
 // CH554E resistive steering-wheel-control (SWC) version, 12V powered, no USB at runtime
 #define DEVICE_SWC 4
 
+// CH554E Tiny MIDI Pot (pcb/pot): RK097 pot on AIN1, USB-C, no encoder or button
+#define DEVICE_POT 5
+
 #if !defined(DEVICE)
 #error DEVICE is not defined?
 #endif
@@ -34,6 +37,7 @@
 // for that device and have the configurator accept both.
 
 #define CONFIG_DEVTYPE_MIDI 0x0
+#define CONFIG_DEVTYPE_POT  0x2     // 0x1 is the TRS MIDI adapter (E:\dev\midi_adapter)
 #define CONFIG_DEVTYPE_HID  0x8
 
 #define MAKE_CONFIG_VERSION(devtype, fmt) (((devtype) << 4) | (fmt))

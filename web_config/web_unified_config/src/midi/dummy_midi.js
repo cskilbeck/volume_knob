@@ -23,9 +23,17 @@ export function make_dummy_midi_ports({
     sysex_response_device_id,
     sysex_response_get_flash,
     sysex_response_set_flash_ack,
+    // Optional: only devices with a probe command pass these.
+    sysex_request_probe,
+    sysex_response_probe,
 }) {
     let stored_bytes = bytes_from_config(default_config);
     let dev_idx = 0;
+
+    // Returns the probe reply's payload as plain bytes, or null for a device
+    // that has no probe command (it then ignores the request, as real
+    // firmware without one does).
+    let probe_source = null;
 
     class DummyMIDIPort extends EventTarget {
         constructor(type, id) {
@@ -100,6 +108,17 @@ export function make_dummy_midi_ports({
                 break;
             }
 
+            case sysex_request_probe: {
+                if (probe_source === null || sysex_request_probe === undefined) break;
+                const raw = probe_source();
+                dispatch_midi([
+                    0xF0, 0x7E, dev_idx, 0x07, sysex_response_probe,
+                    ...Array.from(bytes_to_bits7(raw, 0, raw.length)),
+                    0xF7
+                ]);
+                break;
+            }
+
             case sysex_request_toggle_led:
             case sysex_request_bootloader:
                 // No-op for demo.
@@ -140,5 +159,12 @@ export function make_dummy_midi_ports({
         input.dispatchEvent(ev);
     }
 
-    return { input, output, set_device_index, emit_cc, emit_raw };
+    // The stored config as the device holds it, so a demo can behave as
+    // the user has configured it.
+    function get_stored_bytes() { return stored_bytes; }
+
+    function set_probe_source(fn) { probe_source = fn; }
+
+    return { input, output, set_device_index, emit_cc, emit_raw,
+             get_stored_bytes, set_probe_source };
 }

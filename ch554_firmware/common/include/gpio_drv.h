@@ -99,15 +99,41 @@
 #define LED_ON 0
 #define LED_OFF 1
 
+#elif DEVICE == DEVICE_POT
+
+// Tiny MIDI Pot (pcb/pot), CH554E MSOP-10. Checked against the pot.NET netlist
+// (Output/2026-12-05): pin 1 P1.4 = POT (RV1 wiper, track across VUSB/GND),
+// pin 2 P1.5 = LED_C (D1 cathode, anode via R1 680R to VUSB). P1.6/P1.7 unused.
+// No encoder or button: the bootloader is reached via the PGM pad or SysEx 0x05.
+
+#define LED_PORT PORT1
+#define POT_PORT PORT1
+
+#define LED_PIN 5
+#define POT_PIN 4         // AIN1
+#define POT_ADC_CHAN 1    // ADC_CHAN1:0 = 01 selects AIN1 (P1.4)
+
+#define LED_ON 0
+#define LED_OFF 1
+
 #else
 
 #error DEVICE NOT DEFINED!?
 
 #endif
 
+// The pot is read on AIN1 (P1.4) on the devkit too, which leaves P1.4 free
+#if DEVICE == DEVICE_DEVKIT
+#define POT_PORT PORT1
+#define POT_PIN 4
+#define POT_ADC_CHAN 1
+#endif
+
+#if defined(ROTA_PIN)
 SBIT(ROTA_BIT, ROTA_PORT, ROTA_PIN);
 SBIT(ROTB_BIT, ROTB_PORT, ROTB_PIN);
 SBIT(BTN_BIT, BTN_PORT, BTN_PIN);
+#endif
 SBIT(LED_BIT, LED_PORT, LED_PIN);
 
 //////////////////////////////////////////////////////////////////////
