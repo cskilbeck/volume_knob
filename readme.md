@@ -6,8 +6,8 @@ Instructions for flashing new HID firmware are [here](https://skilbeck.com/tiny-
 
 Instructions for flashing new MIDI firmware are [here](https://skilbeck.com/tiny-usb-knob/tiny-usb-midi-knob)
 
-Configurator for the HID version is [here](https://hid.skilbeck.com)
+Configurator for the HID version is [here](https://tinyvolumeknob.com)
 
-Configurator for the MIDI version is [here](https://midi.skilbeck.com)
+Configurator for the MIDI version is [here](https://midiknob.com)
 
 

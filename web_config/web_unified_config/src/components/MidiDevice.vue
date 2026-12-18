@@ -466,11 +466,16 @@ function paste_config(json_text) {
         return;
     }
 
-    let original_config = config_from_ui();
+    // Settings copied before format 0x0A have no rot_min/rot_max; 0,0 means full range
+    new_config = { rot_min: 0, rot_max: 0, ...new_config };
+
     let new_ui = ui_from_config(new_config);
     if (new_ui == null) {
         errorModal.value = true;
     } else {
+        // The version byte describes the connected device, not the pasted settings.
+        // Firmware discards a saved config whose version isn't its own.
+        new_ui.config_version = ui.value.config_version;
         ui.value = new_ui;
     }
 }

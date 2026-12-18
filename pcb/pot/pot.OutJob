@@ -151,7 +151,7 @@ Configuration6_Item7=Line #=100|Comment=100|Description=100|Designator=100|Quant
 Configuration6_Name8=VisibleOrder_Flat
 Configuration6_Item8=Line #=100|Comment=100|Description=100|Designator=100|Manufacturer 1=102|Manufacturer Part Number 1=169|Manufacturer Lifecycle 1=147|Supplier 1=75|Supplier Part Number 1=142|Supplier Unit Price 1=127|Supplier Subtotal 1=122
 OutputType7=ExportSTEP
-OutputName7=Export STEP
+OutputName7=Single Export STEP
 OutputCategory7=Export
 OutputDocumentPath7=pot.PcbDoc
 OutputVariantName7=
@@ -208,6 +208,20 @@ OutputEnabled10_OutputMedium5=6
 OutputDefault10=0
 Configuration10_Name1=OutputConfigurationParameter1
 Configuration10_Item1=BoardID=OUTBWCSM|FileComment= |FileSubject=Autodetect|GenerateDRCRulesFile=False|GenerateReports=False|GerberUnit=Metric|IncludeUnconnectedMidLayerPads=True|MergePadAndRegion=False|MinusApertureTolerance=50|NumberOfDecimals=5|OptimizeChangeLocationCommands=True|OutputFormat=Different|PlotBackDrillingPairs=False|PlotBlindViasPairs=False|PlotBoardProfile=True|PlotBoardProfileFileName= |PlotCounterHolesPairs=False|PlotDrillDrawingPairs=False|PlotDrillGuidePairs=False|PlotMicroViasPairs=False|PlotNPTHPair0_Backdrill=False|PlotNPTHPair0_Checked=True|PlotNPTHPair0_DrillType=Regular|PlotNPTHPair0_FileName= |PlotNPTHPair0_HighLayer=Top Layer|PlotNPTHPair0_LowLayer=Bottom Layer|PlotNPTHPairs=False|PlotPTHPair0_Backdrill=False|PlotPTHPair0_Checked=True|PlotPTHPair0_DrillType=Regular|PlotPTHPair0_FileName= |PlotPTHPair0_HighLayer=Top Layer|PlotPTHPair0_LowLayer=Bottom Layer|PlotPTHPairs=False|PlotViaTypeDrillDrawingPairs=False|PlotViaTypeDrillGuidePairs=False|PlotViaTypeDrillPairs=False|PlotX2.Set=SerializeLayerHash.Version~2,ClassName~TPlotLayerStateArray,16777217~1,16842751~1,16973830~1,16973831~1,16973834~1,16973835~1,16973832~1,16973833~1,16908289~1|PlusApertureTolerance=50|Record=GerberX2View|Sorted=False|UncheckPlotDrillDrawingPair0_Backdrill=False|UncheckPlotDrillDrawingPair0_Checked=False|UncheckPlotDrillDrawingPair0_DrillType=Regular|UncheckPlotDrillDrawingPair0_FileName= |UncheckPlotDrillDrawingPair0_HighLayer=Bottom Layer|UncheckPlotDrillDrawingPair0_LowLayer=Top Layer|UncheckPlotDrillGuidePair0_Backdrill=False|UncheckPlotDrillGuidePair0_Checked=False|UncheckPlotDrillGuidePair0_DrillType=Regular|UncheckPlotDrillGuidePair0_FileName= |UncheckPlotDrillGuidePair0_HighLayer=Bottom Layer|UncheckPlotDrillGuidePair0_LowLayer=Top Layer|DocumentPath=E:\dev\hid_kbd\pcb\pot\pot_panel.PcbDoc
+OutputType11=ExportSTEP
+OutputName11=Panel Export STEP
+OutputCategory11=Export
+OutputDocumentPath11=pot_panel.PcbDoc
+OutputVariantName11=
+OutputEnabled11=1
+OutputEnabled11_OutputMedium1=0
+OutputEnabled11_OutputMedium2=0
+OutputEnabled11_OutputMedium3=0
+OutputEnabled11_OutputMedium4=0
+OutputEnabled11_OutputMedium5=7
+OutputDefault11=0
+Configuration11_Name1=OutputConfigurationParameter1
+Configuration11_Item1=Record=ExportSTEPView|ExportComponentOptions=0|ExportModelsOption=2|ExportHolesOption=0|CanSelectPrimitives=False|IncludeMechanicalPadHoles=False|IncludeElectricalPadHoles=False|IncludeFreePadHoles=False|ExportFoldedBoard=True|ExportFoldedBoardRate=100|ComponentSuffixType=0|ComponentSuffix= |ExportCopperOption=0|ExportCopperLayer=1|ExportPadAndViaBarrelsOnly=False|IgnoreBoardCopperLayerColors=False|ExportAsSinglePart=False|IncludeCoverLayer=True|SkipFreeBodies=False|SkipHidden=False|DocumentPath=E:\dev\hid_kbd\pcb\pot\pot_panel.PcbDoc
 
 [PublishSettings]
 OutputFilePath2=Output\pot.PDF
@@ -250,7 +264,7 @@ OutputFileNameMulti3=
 UseOutputNameForMulti3=1
 OutputFileNameSpecial3=
 OpenOutput3=0
-OutputFilePath4=E:\dev\hid_kbd\pcb\pot\Output\2026-12-05\
+OutputFilePath4=E:\dev\hid_kbd\pcb\pot\Output\2026-12-17\
 ReleaseManaged4=0
 OutputBasePath4=Output\
 OutputPathMedia4==CurrentDate
@@ -263,7 +277,7 @@ OutputFileNameMulti4==ProjectName+_+OutputName
 UseOutputNameForMulti4=0
 OutputFileNameSpecial4=
 OpenOutput4=0
-OutputFilePath5=E:\dev\hid_kbd\pcb\pot\Output\2026-12-05\
+OutputFilePath5=E:\dev\hid_kbd\pcb\pot\Output\2026-12-17\
 ReleaseManaged5=0
 OutputBasePath5=Output\
 OutputPathMedia5==CurrentDate
@@ -290,7 +304,7 @@ OpenGerberOutput3=0
 OpenNCDrillOutput3=0
 OpenIPCOutput3=0
 EnableReload3=0
-RelativeOutputPath4=E:\dev\hid_kbd\pcb\pot\Output\2026-12-05\
+RelativeOutputPath4=E:\dev\hid_kbd\pcb\pot\Output\2026-12-17\
 OpenOutputs4=0
 AddToProject4=0
 TimestampFolder4=0
@@ -300,7 +314,7 @@ OpenGerberOutput4=0
 OpenNCDrillOutput4=0
 OpenIPCOutput4=0
 EnableReload4=0
-RelativeOutputPath5=E:\dev\hid_kbd\pcb\pot\Output\2026-12-05\
+RelativeOutputPath5=E:\dev\hid_kbd\pcb\pot\Output\2026-12-17\
 OpenOutputs5=0
 AddToProject5=0
 TimestampFolder5=0

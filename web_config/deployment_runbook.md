@@ -348,12 +348,13 @@ Also check `https://www.midiknob.com/` redirects to the apex, and that `http://`
 
 ## 8. Phase 5 — retiring the legacy apps
 
-**Do not start this until feature parity is confirmed** (`web_hid_config` still carries
-`HIDDevice_original.vue`, which has no counterpart in the unified app). These hosts take
-roughly 22 and 17 real page loads a day, so a 404 would strand people with working hardware.
+**Status: redirects are live** (done 2026-09-22, re-checked 2026-12-18). Feature parity is
+confirmed: `HIDDevice_original.vue` was dead code, imported by nothing. The steps below are kept
+as a record, and for rebuilding the redirects if the server is ever replaced. These hosts still
+get a few real visitors a day, so a 404 would strand people with working hardware.
 
-First, settle the certificate question — `midi.skilbeck.com` currently serves TLS using the
-`hid.skilbeck.com` certificate:
+`midi.skilbeck.com` serves TLS using the `hid.skilbeck.com` certificate, which does list it as
+a SAN. To check that:
 
 ```bash
 sudo certbot certificates | grep -B3 -A3 skilbeck
@@ -396,8 +397,9 @@ sudo nginx -t && sudo systemctl reload nginx
 ```
 
 Keep the redirect vhosts and their DNS **indefinitely**. Delete `/var/www/hid` and
-`/var/www/midi` only after a few weeks of clean logs, and mark `web_hid_config` /
-`web_midi_config` as archived in the repo so nobody redeploys them out of habit.
+`/var/www/midi` only after a few weeks of clean logs. The sources, `web_hid_config` and
+`web_midi_config`, are no longer needed in the repo; if they are ever wanted again, they are in
+git history at commit `05a2a29`.
 
 Afterwards, see where the traffic was coming from, so the source links can be updated
 *(server)*:
@@ -443,4 +445,4 @@ Per domain, and quick in every case:
    8. Verify through the edge
 3. usbknob.com: add the `location = /index.html` block only
 4. Confirm all four zones read Full (strict)
-5. Later, after the parity check: Phase 5 legacy redirects
+5. Phase 5 legacy redirects (done 2026-09-22)

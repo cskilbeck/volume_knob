@@ -677,7 +677,9 @@ Firefox that **no** add-on prompt appears without a click.
 **Phase 4 — copy (1–2 hours).**
 Firefox pre-warning, mobile/desktop messages, wrong-door wording, info-modal text per site.
 
-**Phase 5 — retire the legacy apps (1 hour).**
+**Phase 5 — retire the legacy apps (1 hour).** *Done 2026-09-22; kept below as originally
+planned. Parity is confirmed and the traffic figures were later corrected, see the end of this
+document. The two source folders can now be deleted rather than marked as archived.*
 Decided 2026-09-22. `hid.skilbeck.com` and `midi.skilbeck.com` serve the superseded
 single-purpose apps from `web_hid_config` and `web_midi_config`.
 

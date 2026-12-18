@@ -8,7 +8,7 @@
 - If you are converting a HID Volume Knob (i.e. it has never been flashed with Midi Firmware):
     - Press and hold the button for more than 5 seconds
 - If it's already a Midi Knob (i.e. you bought a Midi Knob or you've already flashed it with the Midi Firmware at least once):
-    - Activate Firmware Flashing Mode using the 'Advanced' button in the [Web Config UI](https://midi.skilbeck.com)
+    - Activate Firmware Flashing Mode using the 'Advanced' button in the [Web Config UI](https://midiknob.com)
 ![screenshot_1]
     - When the device goes into Firmware Flashing Mode you should see the LED flicker briefly.
 
@@ -25,7 +25,7 @@
 - Click 'Download' to flash the device
 ![isp_tool_6]
 - Inspect the 'Download Record' for any errors
-- Test the device - you will need to refresh the [Web Config UI](https://midi.skilbeck.com) page or click 'Scan'.
+- Test the device - you will need to refresh the [Web Config UI](https://midiknob.com) page or click 'Scan'.
 
 [screenshot_1]:./content/screenshot_1.png
 
